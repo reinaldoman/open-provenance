@@ -1,5 +1,5 @@
 {
-  "name": "provenance",
+  "name": "@open-provenance/engine",
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
@@ -7,5 +7,12 @@
     "verify": "node src/cli/verify.js",
     "test": "vitest run",
     "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@contentauth/c2pa-node": "^0.12.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
   }
 }
