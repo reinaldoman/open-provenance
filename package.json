@@ -1,0 +1,11 @@
+{
+  "name": "provenance",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "node src/api/server.js",
+    "verify": "node src/cli/verify.js",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  }
+}
