@@ -51,8 +51,4 @@ marking with a C2PA manifest, plus documented survival evidence.
 > Platforms that strip metadata, screenshots and transcoded video are
 > excluded."
 
-## 7. Warranty and support
-
-
-## 8. Schedule and payment
-
+Commercial terms (warranty, support, payment) are in [TERMS.md](TERMS.md).
