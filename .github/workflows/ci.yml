@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: Swatinem/rust-cache@v2
+      - name: Install c2patool
+        run: |
+          cargo install c2patool --locked \
+            || curl -sL "$(gh release view --repo contentauth/c2patool --json assets \
+                 -q '.assets[] | select(.name | test("x86_64-unknown-linux-gnu")) | .url')" \
+               | tar xz -C /usr/local/bin
+          c2patool --version
+      - run: npm ci
+      - run: npm test

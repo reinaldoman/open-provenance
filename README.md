@@ -10,3 +10,8 @@ States: valid · broken · no_credentials · unsupported
 npm ci
 npm run verify tests/fixtures/unsigned.jpg
 npm run dev
+
+## Requirements
+
+- Node 22
+- c2patool >= 0.27 (on PATH)

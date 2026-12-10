@@ -14,5 +14,9 @@
     "express": "^5.3.0",
     "pino": "^10.4.0",
     "zod": "^4.6.7"
-  }
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "author": "Reinaldo Otalvaro reinaldo.otalvaro@gmail.com"
 }
