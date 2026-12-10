@@ -15,3 +15,9 @@ npm run dev
 
 - Node 22
 - c2patool >= 0.27 (on PATH)
+
+## Conformance status
+
+- C2PA: conformant signing not yet claimed. Test certificates only.
+- Conformance Program: not applied.
+- Signing module: planned for v0.2.0.
