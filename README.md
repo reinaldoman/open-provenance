@@ -1,4 +1,4 @@
-# provenance
+# open-provenance
 
 Open C2PA signing and verification engine.
 
