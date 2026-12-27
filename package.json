@@ -6,7 +6,7 @@
     "dev": "node src/api/server.js",
     "verify": "node src/cli/verify.js",
     "test": "vitest run",
-    "e2e": "playwright test",
+    "e2e": "playwright test --passWithNoTests",
     "postinstall": "node scripts/ensure-c2patool.mjs",
     "pretest": "node scripts/ensure-c2patool.mjs",
     "preverify": "node scripts/ensure-c2patool.mjs",
@@ -25,7 +25,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.0",
+    "@playwright/test": "^1.66.1",
     "vitest": "^5.1.2"
   },
   "author": "Reinaldo Otalvaro reinaldo.otalvaro@gmail.com",

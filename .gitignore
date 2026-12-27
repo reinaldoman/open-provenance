@@ -9,3 +9,7 @@ coverage/
 .DS_Store
 .playwright/
 dist/
+
+test-results/
+playwright-report/
+signed-unsigned.jpg
