@@ -1,0 +1,20 @@
+{
+  "version": "0.29.1",
+  "assets": {
+    "v0.29.1-universal-apple-darwin.zip": {
+      "url": "https://github.com/contentauth/c2patool/releases/download/v0.29.1/v0.29.1-universal-apple-darwin.zip",
+      "sha256": "49a4adcb4e44b8649b6d9a1bd7b7da81418c7be7a304202f29b16f6a8023b73b",
+      "size": 25258998
+    },
+    "v0.29.1-x86_64-pc-windows-msvc.zip": {
+      "url": "https://github.com/contentauth/c2patool/releases/download/v0.29.1/v0.29.1-x86_64-pc-windows-msvc.zip",
+      "sha256": "3cbcdd94b351df5024b6a36c9569624ce7d45ea730f7fbb024f4ea0f7ff1d93e",
+      "size": 27644055
+    },
+    "v0.29.1-x86_64-unknown-linux-gnu.tar.gz": {
+      "url": "https://github.com/contentauth/c2patool/releases/download/v0.29.1/v0.29.1-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "04f801bf0213ea0bc687a75eecf25ee91ba82d8a1e1cd54b6cfedb8fbfcb5ed3",
+      "size": 13896395
+    }
+  }
+}

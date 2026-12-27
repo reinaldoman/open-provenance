@@ -6,7 +6,16 @@
     "dev": "node src/api/server.js",
     "verify": "node src/cli/verify.js",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "postinstall": "node scripts/ensure-c2patool.mjs",
+    "pretest": "node scripts/ensure-c2patool.mjs",
+    "preverify": "node scripts/ensure-c2patool.mjs",
+    "pree2e": "node scripts/ensure-c2patool.mjs",
+    "c2patool:bump": "node scripts/update-c2patool.mjs",
+    "sign": "node src/cli/sign.js"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "@contentauth/c2pa-node": "^0.12.3",
@@ -16,7 +25,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.0",
     "vitest": "^5.1.2"
   },
-  "author": "Reinaldo Otalvaro reinaldo.otalvaro@gmail.com"
+  "author": "Reinaldo Otalvaro reinaldo.otalvaro@gmail.com",
+  "allowScripts": {
+    "@contentauth/c2pa-node@0.12.3": true
+  }
 }
