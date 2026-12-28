@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { Builder, LocalSigner } from '@contentauth/c2pa-node';
 import { buildManifest } from './manifest.js';
@@ -12,8 +13,8 @@ const MIME = {
 
 const ALG = /** @type {import('@contentauth/c2pa-types').SigningAlg} */ ('es256');
 
-const CERT = new URL('../../tests/fixtures/signer/cert.pem', import.meta.url);
-const KEY = new URL('../../tests/fixtures/signer/key.pem', import.meta.url);
+const CERT = process.env.C2PA_CERT_PATH ?? fileURLToPath(new URL('../../tests/fixtures/signer/cert.pem', import.meta.url));
+const KEY = process.env.C2PA_KEY_PATH ?? fileURLToPath(new URL('../../tests/fixtures/signer/key.pem', import.meta.url));
 
 export async function signBuffer(buf, ext, { signerId = 'local-1', title } = {}) {
   const mimeType = MIME[ext];
