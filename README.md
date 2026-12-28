@@ -13,23 +13,23 @@ since 2 August 2026. The grace period for systems already on the market ended on
 Implementation is currently locked behind commercial SDKs with per-seat pricing, which a
 fifteen-person publisher cannot afford.
 
-This project is the free alternative. It is Apache-2.0 and has no closed parts.
+This project is the free alternative. Apache-2.0, no closed parts.
 
 ## What works today
 
 - Signing a JPEG or PNG with a C2PA manifest carrying `c2pa.actions` and
   `digitalSourceType: trainedAlgorithmicMedia`.
 - Verification that distinguishes tampering from absence of credentials.
-- A CLI and an HTTP endpoint for both operations.
+- A CLI and an HTTP endpoint over the same core.
 - Deterministic `jobId` (`sign:<sha256>`) so a retried request cannot double-sign.
 
 ## What does not work yet
 
 - `c2pa.soft-binding` is not asserted. The watermark module and the survival matrix land in v0.3.0.
-- Trust resolution is not wired. Every signer currently reports `untrusted_signer` by omission.
-- Certificates are the test pair in `tests/fixtures/signer/`. They are not trusted by any verifier.
-- Conformant signing is not claimed and the C2PA Conformance Program has not been applied for.
-- `webp`, `avif` and video are accepted by the MIME allowlist but only JPEG and PNG are tested.
+- Trust resolution is not wired. Signers report `untrusted_signer` by omission, not by lookup.
+- Certificates are the test pair in `tests/fixtures/signer/`, trusted by no verifier.
+- Conformant signing is not claimed; the C2PA Conformance Program has not been applied for.
+- `webp`, `avif` and video pass the MIME allowlist but only JPEG and PNG are tested.
 
 ## Quick start
 
