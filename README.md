@@ -63,6 +63,7 @@ curl -X POST --data-binary @tests/fixtures/signed.jpg \
 - No system `c2patool` needed. Set `C2PATOOL_PATH` to use one, or `C2PATOOL_OFFLINE=1` to fail
   instead of downloading.
 - arm64 Linux has no prebuilt `c2patool` asset: build from source or set `C2PATOOL_PATH`.
+- No project domain yet. Hosted preview: https://open-provenance.vercel.app
 
 ## Architecture
 
@@ -84,13 +85,14 @@ States are an API contract. Renaming one requires an RFC in `docs/rfc/`.
 
 ## Roadmap
 
-- v0.2.0 — external signer interface, watermark before signing, trust list with cache and staleness.
-- v0.3.0 — survival matrix across five transforms and four formats, published with engine version.
+- v0.2.x — done: signing, external signer interface, pinned tooling.
+- v0.3.0 — watermark before signing, `c2pa.soft-binding`, survival matrix.
+- v0.4.0 — trust list with cache and staleness; `sidecar_match` via RFC 0001.
 - v1.0.0 — WCAG 2.2 AA verification page, external security audit, three pilot integrations.
 
 ## Security
 
-Report privately to `security@open-provenance.dev`. Policy, scope and disclosure window in
+Report privately through GitHub security advisories. Policy, scope and disclosure window in
 [SECURITY.md](SECURITY.md). Never commit keys other than the test pair.
 
 ## Contributing and governance
