@@ -1,4 +1,8 @@
-*                       @usr-handle
-/src/verify/            @user-handle
-/src/trust/             @user-handle
-/.github/workflows/     @userr-handle
+# Default owner for everything.
+* @reinaldoman
+
+# High-risk paths, listed explicitly for review visibility.
+/src/verify/ @reinaldoman
+/src/sign/ @reinaldoman
+/scripts/ @reinaldoman
+/.github/workflows/ @reinaldoman
