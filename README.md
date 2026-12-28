@@ -63,7 +63,7 @@ curl -X POST --data-binary @tests/fixtures/signed.jpg \
 - No system `c2patool` needed. Set `C2PATOOL_PATH` to use one, or `C2PATOOL_OFFLINE=1` to fail
   instead of downloading.
 - arm64 Linux has no prebuilt `c2patool` asset: build from source or set `C2PATOOL_PATH`.
-- No project domain yet. Hosted preview: https://open-provenance-fz6tmy6et-reinaldootalvaro-2795.vercel.app
+- No project domain yet. Hosted preview: https://open-provenance.vercel.app
 
 ## Architecture
 
