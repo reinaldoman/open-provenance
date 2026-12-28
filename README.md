@@ -99,4 +99,5 @@ Report privately to `security@open-provenance.dev`. Policy, scope and disclosure
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Code is Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Documentation is CC BY 4.0; see [docs/LICENSE](docs/LICENSE).
