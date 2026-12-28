@@ -1,23 +1,102 @@
 # open-provenance
 
-Open C2PA signing and verification engine.
+A free C2PA signing and verification engine for small publishers.
 
-States: valid · broken · no_credentials · unsupported
+Verification returns one of four states: `valid` · `broken` · `no_credentials` · `unsupported`.
 
-[Policy](docs/POLICY.md) · [Interop](docs/INTEROP.md) · [Scope](docs/SCOPE.md)
+[Policy](docs/POLICY.md) · [Interop](docs/INTEROP.md) · [Scope](docs/SCOPE.md) · [Terms](docs/TERMS.md)
+
+## Why
+
+Article 50 of Regulation (EU) 2024/1689 has required machine-readable marking of synthetic media
+since 2 August 2026. The grace period for systems already on the market ended on 2 December 2026.
+Implementation is currently locked behind commercial SDKs with per-seat pricing, which a
+fifteen-person publisher cannot afford.
+
+This project is the free alternative. Apache-2.0, no closed parts.
+
+## What works today
+
+- Signing a JPEG or PNG with a C2PA manifest carrying `c2pa.actions` and
+  `digitalSourceType: trainedAlgorithmicMedia`.
+- Verification that distinguishes tampering from absence of credentials.
+- A CLI and an HTTP endpoint over the same core.
+- Deterministic `jobId` (`sign:<sha256>`) so a retried request cannot double-sign.
+
+## What does not work yet
+
+- `c2pa.soft-binding` is not asserted. The watermark module and the survival matrix land in v0.3.0.
+- Trust resolution is not wired. Signers report `untrusted_signer` by omission, not by lookup.
+- Certificates are the test pair in `tests/fixtures/signer/`, trusted by no verifier.
+- Conformant signing is not claimed; the C2PA Conformance Program has not been applied for.
+- `webp`, `avif` and video pass the MIME allowlist but only JPEG and PNG are tested.
 
 ## Quick start
-npm ci
-npm run verify tests/fixtures/unsigned.jpg
+
+```bash
+npm install
+npm test
+npm run sign -- tests/fixtures/unsigned.jpg
+npm run verify -- signed-unsigned.jpg
+```
+
+`npm install` provisions a version-pinned `c2patool` into `node_modules/.cache`, verified against
+`c2patool.lock.json`. Nothing to install by hand.
+
+## HTTP service
+
+```bash
+cp .env.example .env          # set TOKEN
 npm run dev
+curl -X POST --data-binary @tests/fixtures/signed.jpg \
+  -H "x-token: $(grep -oP '(?<=^TOKEN=).*' .env)" \
+  -H 'content-type: image/jpeg' \
+  'http://localhost:3000/v1/verify?ext=jpg'
+```
+
+`POST /v1/verify?ext=<ext>` returns `200` with the state for any readable asset, `400` without
+`ext`, `401` with a wrong token. The state is a datum, not an error, so it travels with `200`.
 
 ## Requirements
 
-- Node 22
-- c2patool >= 0.27 (on PATH)
+- Node 22.23.4+ on the 22 line, 24.22.1+ on 24, 26.12.1+ on 26. The binding needs a patched release.
+- No system `c2patool` needed. Set `C2PATOOL_PATH` to use one, or `C2PATOOL_OFFLINE=1` to fail
+  instead of downloading.
+- arm64 Linux has no prebuilt `c2patool` asset: build from source or set `C2PATOOL_PATH`.
+
+## Architecture
+
+`src/verify/verify.js` decides the state. `src/verify/c2patool.js` is the only seam to the binary and
+is meant to be replaced wholesale when the read path moves to the SDK. `src/sign/` builds and signs
+manifests. `src/api/` and `src/cli/` are thin surfaces over the same core, so they cannot disagree.
+
+States are an API contract. Renaming one requires an RFC in `docs/rfc/`.
 
 ## Conformance status
 
-- C2PA: conformant signing not yet claimed. Test certificates only.
-- Conformance Program: not applied.
-- Signing module: planned for v0.2.0.
+| Item | Status |
+| --- | --- |
+| C2PA conformant signing | not claimed |
+| Conformance Program | not applied |
+| Signing module | implemented, test certificates only |
+| Soft binding | not implemented |
+| Trust list | not implemented |
+
+## Roadmap
+
+- v0.2.0 — external signer interface, watermark before signing, trust list with cache and staleness.
+- v0.3.0 — survival matrix across five transforms and four formats, published with engine version.
+- v1.0.0 — WCAG 2.2 AA verification page, external security audit, three pilot integrations.
+
+## Security
+
+Report privately to `security@open-provenance.dev`. Policy, scope and disclosure window in
+[SECURITY.md](SECURITY.md). Never commit keys other than the test pair.
+
+## Contributing and governance
+
+[GOVERNANCE.md](GOVERNANCE.md) describes how changes are decided. Contract changes need an RFC.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
