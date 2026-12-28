@@ -3,20 +3,26 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { Builder, LocalSigner } from '@contentauth/c2pa-node';
+import { Builder } from '@contentauth/c2pa-node';
 import { buildManifest } from './manifest.js';
+import { localSigner, signerConfig } from './signer.js';
+import { signWithKey } from './kms.js';
 
 const MIME = {
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
   webp: 'image/webp', avif: 'image/avif'
 };
 
-const ALG = /** @type {import('@contentauth/c2pa-types').SigningAlg} */ ('es256');
-
 const CERT = process.env.C2PA_CERT_PATH ?? fileURLToPath(new URL('../../tests/fixtures/signer/cert.pem', import.meta.url));
 const KEY = process.env.C2PA_KEY_PATH ?? fileURLToPath(new URL('../../tests/fixtures/signer/key.pem', import.meta.url));
 
-export async function signBuffer(buf, ext, { signerId = 'local-1', title } = {}) {
+const MODES = new Set(['local', 'callback']);
+
+export async function signBuffer(buf, ext, {
+  signerId = 'local-1', title, mode = process.env.SIGNER_MODE ?? 'local'
+} = {}) {
+  if (!MODES.has(mode)) throw new Error(`unknown signer mode: ${mode}`);
+
   const mimeType = MIME[ext];
   if (!mimeType) throw new Error(`unsupported extension: ${ext}`);
 
@@ -26,7 +32,6 @@ export async function signBuffer(buf, ext, { signerId = 'local-1', title } = {})
   const cert = await readFile(CERT);
   const key = await readFile(KEY);
 
-  const signer = LocalSigner.newSigner(cert, key, ALG);
   const builder = await Builder.withJsonAsync(
     buildManifest({ title: title ?? `asset.${ext}`, signerId })
   );
@@ -37,8 +42,14 @@ export async function signBuffer(buf, ext, { signerId = 'local-1', title } = {})
   const dir = await mkdtemp(join(tmpdir(), 'sg-'));
   const outPath = join(dir, `out.${ext}`);
 
-  builder.sign(signer, { buffer: buf, mimeType }, { path: outPath, mimeType });
-  const signed = await readFile(outPath);
+  if (mode === 'callback') {
+    await builder.signConfigAsync(
+      signWithKey(key), signerConfig(cert),
+      { buffer: buf, mimeType }, { path: outPath, mimeType }
+    );
+  } else {
+    builder.sign(localSigner(cert, key), { buffer: buf, mimeType }, { path: outPath, mimeType });
+  }
 
-  return { jobId, sha256, buffer: signed };
+  return { jobId, sha256, buffer: await readFile(outPath), mode };
 }
