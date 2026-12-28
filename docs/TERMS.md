@@ -1,3 +1,5 @@
+> License: CC BY 4.0 — see [LICENSE](LICENSE). Code is Apache-2.0.
+
 # Terms of service
 
 Version 0.2 · applies to the hosted verification service and to paid implementation work.

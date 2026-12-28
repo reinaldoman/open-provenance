@@ -1,3 +1,5 @@
+> License: CC BY 4.0 — see [LICENSE](LICENSE). Code is Apache-2.0.
+
 # Service scope
 
 ## 1. Object
