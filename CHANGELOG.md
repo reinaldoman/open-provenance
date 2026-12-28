@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+- C2PA signing with `LocalSigner`, `c2pa.actions` and `trainedAlgorithmicMedia`.
+- Pinned `c2patool` provisioning with checksum verification, offline mode and `C2PATOOL_PATH` override.
+- Usage guards in both CLIs; first end-to-end test of `/v1/verify`.
+
+### Known gaps
+- `c2pa.soft-binding` not asserted.
+- Trust list not wired; certificates are test-only.
