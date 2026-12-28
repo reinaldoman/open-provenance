@@ -2,11 +2,10 @@
 
 ## Reporting
 
-Email `security@open-provenance.dev`. Acknowledgement within 72 hours. Disclosure window of 90 days,
-or sooner by agreement.
+Report through GitHub private vulnerability reporting: **Security** tab, then *Report a vulnerability*.
+Acknowledgement within 72 hours. Disclosure window of 90 days, or sooner by agreement.
 
-A PGP key is published with the first tagged release; until then, report in plain text and ask for a
-key exchange if the report is sensitive.
+No project mailbox exists yet; `security@open-provenance.dev` is planned with the domain.
 
 ## Scope
 
