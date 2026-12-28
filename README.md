@@ -38,3 +38,65 @@ npm install
 npm test
 npm run sign -- tests/fixtures/unsigned.jpg
 npm run verify -- signed-unsigned.jpg
+```
+
+`npm install` provisions a version-pinned `c2patool` into `node_modules/.cache`, verified against
+`c2patool.lock.json`. Nothing to install by hand.
+
+## HTTP service
+
+```bash
+cp .env.example .env          # set TOKEN
+npm run dev
+curl -X POST --data-binary @tests/fixtures/signed.jpg \
+  -H "x-token: $(grep -oP '(?<=^TOKEN=).*' .env)" \
+  -H 'content-type: image/jpeg' \
+  'http://localhost:3000/v1/verify?ext=jpg'
+```
+
+`POST /v1/verify?ext=<ext>` returns `200` with the state for any readable asset, `400` without
+`ext`, `401` with a wrong token. The state is a datum, not an error, so it travels with `200`.
+
+## Requirements
+
+- Node 22.23.4+ on the 22 line, 24.22.1+ on 24, 26.12.1+ on 26. The binding needs a patched release.
+- No system `c2patool` needed. Set `C2PATOOL_PATH` to use one, or `C2PATOOL_OFFLINE=1` to fail
+  instead of downloading.
+- arm64 Linux has no prebuilt `c2patool` asset: build from source or set `C2PATOOL_PATH`.
+
+## Architecture
+
+`src/verify/verify.js` decides the state. `src/verify/c2patool.js` is the only seam to the binary and
+is meant to be replaced wholesale when the read path moves to the SDK. `src/sign/` builds and signs
+manifests. `src/api/` and `src/cli/` are thin surfaces over the same core, so they cannot disagree.
+
+States are an API contract. Renaming one requires an RFC in `docs/rfc/`.
+
+## Conformance status
+
+| Item | Status |
+| --- | --- |
+| C2PA conformant signing | not claimed |
+| Conformance Program | not applied |
+| Signing module | implemented, test certificates only |
+| Soft binding | not implemented |
+| Trust list | not implemented |
+
+## Roadmap
+
+- v0.2.0 — external signer interface, watermark before signing, trust list with cache and staleness.
+- v0.3.0 — survival matrix across five transforms and four formats, published with engine version.
+- v1.0.0 — WCAG 2.2 AA verification page, external security audit, three pilot integrations.
+
+## Security
+
+Report privately to `security@open-provenance.dev`. Policy, scope and disclosure window in
+[SECURITY.md](SECURITY.md). Never commit keys other than the test pair.
+
+## Contributing and governance
+
+[GOVERNANCE.md](GOVERNANCE.md) describes how changes are decided. Contract changes need an RFC.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
