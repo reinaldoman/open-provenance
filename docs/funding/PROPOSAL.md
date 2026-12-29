@@ -197,7 +197,8 @@ study is published open access with its raw fixtures.
 
 Five years from the final release of this grant. Releases follow the roadmap; security reports are
 answered within 72 hours and fixed within the disclosure window defined in `SECURITY.md`. If the
-maintainer becomes unavailable, the last release is archived with DOI and the governance file names the succession rule.
+maintainer becomes unavailable, the last release is archived with DOI and the governance file names
+the succession rule.
 Maintenance is funded by service work on the same code — accessibility audits and provenance audits
 sold to the publishers who adopt it — so the engine does not depend on a renewal of this grant.
 
