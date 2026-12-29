@@ -1,14 +1,14 @@
 # Open provenance engine: free C2PA signing and verification for small publishers
 
 > License: CC BY 4.0 — see [../LICENSE](../LICENSE). Code is Apache-2.0.
-> Draft v1 · 2026-12-28 · Reinaldo Otalvaro, Colombia
+> v1 · 2026-12-29 · Reinaldo Otalvaro, Colombia
 
 ## 1. Summary
 
 Article 50 of Regulation (EU) 2024/1689 has required machine-readable marking of synthetic media
 since 2 August 2026, and the grace period for systems already on the market ended on 2 December 2026.
 Compliance is locked behind commercial SDKs priced per seat or per call. A fifteen-person publisher
-cannot pay that.
+cannot pay either.
 
 Free libraries exist — `c2pa-rs`, `c2patool`, SignUnder, ForensicMark — but none is operable by that
 publisher: provisioning, key handling, a fixed state contract and a readable page are left to the
@@ -16,8 +16,9 @@ caller. None publishes what survives a resize, a re-encode or a platform upload,
 around it.
 
 This project builds that missing layer: an Apache-2.0 engine that signs assets with C2PA manifests,
-applies a soft-binding watermark, verifies integrity, and publishes the measurements of what survives
-distribution. €26,000 over four months.
+applies a soft-binding watermark, verifies integrity, publishes the measurements of what survives
+distribution, and serves all of it from a verification page held to WCAG 2.2 AA. €26,000 over four
+months.
 
 ## 2. Problem
 
@@ -55,15 +56,18 @@ exists to make that study repeatable by someone else.
    adapter, deterministic job identity and an error taxonomy.
 2. **Watermark before signing, and the harness.** `c2pa.soft-binding` with an approved algorithm, the
    forced ordering, and the 40-case matrix harness with its fixtures.
-3. **Matrix execution and surfaces.** The study run and published with its method; CLI and HTTP service
-   over one core, so they cannot disagree.
+3. **Matrix execution and surfaces.** The study executed and published with its method; CLI and HTTP
+   service over one core, so they cannot disagree.
 4. **Trust list, accessibility, release.** Trust resolution with cache and staleness; WCAG 2.2 AA
    remediation of the verification page; `v0.4.0`.
 
 ## 4. Why us
 
-The prototype exists and is public, not described. `v0.2.2` is tagged and signed, archived with DOI
-[10.5281/zenodo.25727564](https://doi.org/10.5281/zenodo.25727564), at
+The applicant is a backend engineer with N years in Java and Node services, and has shipped and
+maintained production systems for [tipo de cliente]. The prototype below was built in N weeks, alone.
+
+It exists and is public, not described. `v0.2.3` is tagged and signed, archived with DOI
+[10.5281/zenodo.25737470](https://doi.org/10.5281/zenodo.25737470), at
 <https://github.com/reinaldoman/open-provenance>.
 
 - Signing and verification of JPEG and PNG with test certificates, in two modes (local key and
@@ -104,13 +108,13 @@ of them publishes what survives distribution.
 
 The gap is not the format. It is that none of these is operable by a fifteen-person publisher without
 someone to build the layer around it, and that none of them publishes what survives distribution. The
-funded work is that layer, not the format: T3–T13, with the format itself taken from `c2pa-rs` and
-`c2patool`.
+funded work is that layer, not the format: the four deliverables in §3, with the format itself taken
+from `c2pa-rs` and `c2patool`.
 
 ## 5. Why now
 
-The grace period closed on 2 December 2026 and enforcement begins in 2027. Every month without a usable free
-implementation is a month a small publisher cannot comply. The prototype is recent enough that the
+The grace period closed on 2 December 2026 and enforcement begins in 2027. Every month without a usable
+free implementation is a month a small publisher cannot comply. The prototype is recent enough that the
 architecture is still open and cheap to correct, and mature enough that the work is hardening rather
 than invention.
 
@@ -183,13 +187,14 @@ If the grant is cut, the last milestone is cut first; quality of the rest is unc
 
 ## 9. Licences
 
-Code Apache-2.0, documentation CC BY 4.0. No closed layer: the private repository holds client
-configuration only and is not an architectural dependency. Everything the grant produces is published.
+Code Apache-2.0, documentation CC BY 4.0. No closed layer: client configuration lives in a private
+repository that is not an architectural dependency. Everything the grant produces is published, and the
+study is published open access with its raw fixtures.
 
 ## 10. Maintenance
 
-Five years from the final release of this grant. Releases follow the roadmap; security reports are answered within 72
-hours and fixed within the disclosure window defined in `SECURITY.md`. If the maintainer becomes
+Five years from the final release of this grant. Releases follow the roadmap; security reports are
+answered within 72 hours and fixed within the disclosure window defined in `SECURITY.md`. If the maintainer becomes
 unavailable, the last release is archived with DOI and the governance file names the succession rule.
 Maintenance is funded by service work on the same code — accessibility audits and provenance audits
 sold to the publishers who adopt it — so the engine does not depend on a renewal of this grant.
