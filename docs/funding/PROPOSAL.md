@@ -17,7 +17,7 @@ around it.
 
 This project builds that missing layer: an Apache-2.0 engine that signs assets with C2PA manifests,
 applies a soft-binding watermark, verifies integrity, and publishes the measurements of what survives
-distribution. €40,000 over six months.
+distribution. €39,000 over six months.
 
 ## 2. Problem
 
@@ -44,7 +44,11 @@ result is that small publishers either breach the obligation or stop publishing 
 ## 3. What will be built
 
 Six months, six deliverables, each independently verifiable. The stack is Node 22 end to end, the
-runtime the target newsrooms already deploy:
+runtime the target newsrooms already deploy.
+
+Deliverable 4 is the research component: a controlled study of 20 images across 5 transformations and 4
+formats, executed in CI, published with the engine version and the date. The rest of the work exists to
+make that study repeatable by someone else.
 
 1. **Signing engine and manifest model.** Assertion builder over `@contentauth/c2pa-node` for
    `c2pa.actions` and `trainedAlgorithmicMedia`, deterministic job identity, error taxonomy.
@@ -103,12 +107,23 @@ than invention.
 
 ## 6. European dimension
 
-Built directly against a European obligation, on a standard backed by Adobe, Google, Microsoft, the BBC
-and Reuters. Validation targets European stacks: WordPress, Shopware and PrestaShop on the CMS side,
-European CDN edge runtimes on the delivery side. The failure modes being measured are the ones European
-publishers actually hit. The verification page is also held to WCAG 2.2 AA, which the European
-Accessibility Act makes binding for the same publishers from a second direction. Documentation and the
-operator guide are published in English; the training material is bilingual.
+**Eligibility first.** The applicant is a natural person resident in Colombia. Colombia appears on
+NLnet's own list of Horizon Europe-eligible countries, so the applicant receives 100% of the funds and
+the 60% condition is met outright.
+
+The dimension is not only the person. The obligation implemented is European: Article 50 of Regulation
+(EU) 2024/1689, live since 2 August 2026. The verification page is held to WCAG 2.2 AA, which the
+European Accessibility Act makes binding for the same publishers from a second direction. Validation
+targets European deployments: WordPress, Shopware and PrestaShop on the CMS side, European CDN edge
+runtimes on the delivery side. The failure modes measured are the ones European publishers hit.
+Documentation and the operator guide are published in English; the training material is bilingual.
+
+**Why this belongs in an internet stack and not in a compliance niche.** Provenance is a trust layer of
+the open web, not a hosted product: the manifest travels inside the file, any conforming reader verifies
+it, and the specification comes out of a W3C community process rather than a vendor's roadmap. The
+engine is built to be one such reader and to measure where the layer breaks under ordinary distribution.
+The deliverable is a library and a published measurement, not a service, and it works with any producer
+and any reader.
 
 ## 7. Work plan
 
@@ -126,21 +141,40 @@ never silently dropped.
 
 ## 8. Budget
 
-€40,000 over six months, cost-recovery basis, 6,000 € per person-month.
+€39,000 over six months, cost-recovery basis, 6,000 € per person-month.
 
 | Item | Effort | Amount |
 | --- | --- | --- |
 | Signing engine, manifest model, external signer | 3.0 pm | 18,000 € |
 | Watermark, soft binding, survival matrix | 1.0 pm | 6,000 € |
 | CLI, HTTP service, edge worker, trust list, documentation | 1.0 pm | 6,000 € |
-| WCAG 2.2 AA audit (external) | — | 2,200 € |
-| External security audit | — | 4,200 € |
+| Accessibility remediation and statement | — | 1,200 € |
+| External security audit and remediation | — | 4,200 € |
 | Coordination, dissemination, translation | 0.4 pm | 2,400 € |
 | Infrastructure, test certificates, CI | — | 1,200 € |
-| **Total** | **5.4 pm** | **40,000 €** |
+| **Total** | **5.4 pm** | **39,000 €** |
 
-Audit and infrastructure lines are invoiced at cost. If the grant is cut, the last milestone is cut
-first; quality of the rest is unchanged.
+Restack offers accessibility and security audits through its support services, so the accessibility line
+covers remediation and the public statement rather than the audit itself, and is deliberately small. The
+security line covers an independent audit plus the fixes.
+
+€6,000 per person-month is below European freelance rates for a senior engineer and roughly half what a
+European consultancy would invoice. The cost base is Colombian, which is why six months fits in €39,000
+instead of the €90,000 an EU-based team would need for the same scope.
+
+Grants are not paid up front, so the budget follows the milestones in §7. Each month releases its own
+work:
+
+| Milestone | Amount |
+| --- | --- |
+| 1 | 7,200 € |
+| 2 | 12,000 € |
+| 3 | 12,000 € |
+| 4 | 1,200 € |
+| 5 | 4,200 € |
+| 6 | 2,400 € |
+
+If the grant is cut, the last milestone is cut first; quality of the rest is unchanged.
 
 ## 9. Licences
 

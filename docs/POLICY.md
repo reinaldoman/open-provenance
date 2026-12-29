@@ -4,6 +4,9 @@
 
 Version 1.0 · Maintainer: @reinaldoman
 
+This version states the target behaviour of the verifier. What is implemented today is listed in
+`README.md` under *What does not work yet*.
+
 ## 1. What this verifier does
 
 Reads the C2PA manifest of an asset and returns four things: whether a
