@@ -79,6 +79,18 @@ The prototype exists and is public, not described. `v0.2.2` is tagged and signed
 What is **not** done, stated plainly: no soft binding, no trust-list resolution, no survival matrix, no
 production certificate, no conformance claim. Those are precisely what this grant funds.
 
+### Why a second implementation
+
+SignUnder and this project are not duplicative. Two independent implementations of a standard is the
+normal condition of a healthy specification, and today the ecosystem has exactly one self-hostable
+stack, held by one organisation, in .NET 10, Rust and Python. A newsroom running Node cannot adopt it
+without adding three runtimes and a Docker orchestration it does not have, and with no tag and no
+release there is nothing to pin.
+
+Beyond the stack: SignUnder publishes no measurement of what survives distribution and states no
+accessibility position for its verify page. Those two gaps are what this grant funds, and the results
+serve SignUnder's users as much as anyone else's. A maintainer contact is opened before submission.
+
 ### Prior art and what is missing
 
 Free implementations already exist, and the nearest commercial one is hosted. Two of the entries below
