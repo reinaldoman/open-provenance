@@ -7,8 +7,8 @@
 
 Article 50 of Regulation (EU) 2024/1689 has required machine-readable marking of synthetic media
 since 2 August 2026, and the grace period for systems already on the market ended on 2 December 2026.
-Compliance is locked behind commercial SDKs priced per seat. A fifteen-person publisher cannot pay
-that.
+Compliance is locked behind commercial SDKs priced per seat or per call. A fifteen-person publisher
+cannot pay that.
 
 Free libraries exist — `c2pa-rs`, `c2patool`, SignUnder, ForensicMark — but none is operable by that
 publisher: provisioning, key handling, a fixed state contract and a readable page are left to the
@@ -23,17 +23,17 @@ distribution. €40,000 over six months.
 
 **The obligation is live and the affordable path is missing.** Article 50(2) requires providers of
 generative systems to mark outputs in a machine-readable way. Article 50(4) requires deployers to
-disclose clearly. The C2PA specification is the standard that satisfies the first. The
-implementations that come with support and trust services are commercial: per-seat pricing, per-asset
-fees, or an enterprise contract. A regional newsroom of fifteen people publishing a dozen synthetic
-images a week has no route in.
+disclose clearly. The C2PA specification is the mechanism the market has settled on to satisfy the
+first. The implementations that come with support and trust services are commercial: per-seat
+pricing, per-asset fees, or an enterprise contract. A regional newsroom of fifteen people publishing a
+dozen synthetic images a week has no route in.
 
-**Free tooling covers the format and stops at the call site.** `c2pa-rs`, `c2patool` and SignUnder can
-write manifests; the ecosystem is not short of writers. What is missing is everything that makes the
-write path survive contact with production: provisioning that does not need a PKI engineer, an external
-signer that works with a cloud KMS, a soft binding that survives recompression, a fixed state contract,
-and measurements that tell a publisher which of their own transformations destroy a manifest. Without
-those, a free library only moves the work to whoever integrates it.
+**Free tooling now covers the operations, not the adoption.** `c2pa-rs` and `c2patool` can sign;
+SignUnder goes further and self-hosts the whole path, watermark included; ForensicMark does both in one
+hosted call. What none of them gives a fifteen-person newsroom is a way in. SignUnder is a .NET 10,
+Rust and Python stack under Docker with no tag and no release. ForensicMark is hosted and capped at ten
+combined operations a day. `c2patool` leaves keys, certificates and the meaning of a verification
+result to the caller.
 
 **Metadata dies in the distribution chain, and nobody measures it.** CDN rewrite parameters, CMS image
 optimisers, format conversion, video transcoding, messaging apps and screenshots all strip manifests.
@@ -43,7 +43,8 @@ result is that small publishers either breach the obligation or stop publishing 
 
 ## 3. What will be built
 
-Six months, six deliverables, each independently verifiable:
+Six months, six deliverables, each independently verifiable. The stack is Node 22 end to end, the
+runtime the target newsrooms already deploy:
 
 1. **Signing engine and manifest model.** Assertion builder over `@contentauth/c2pa-node` for
    `c2pa.actions` and `trainedAlgorithmicMedia`, deterministic job identity, error taxonomy.
@@ -76,15 +77,16 @@ production certificate, no conformance claim. Those are precisely what this gran
 
 ### Prior art and what is missing
 
-Free implementations already exist. None is a competitor to be replaced: three of the four are
-dependencies or references, and the engine consumes two of them directly.
+Free implementations already exist, and the nearest commercial one is hosted. Two of the entries below
+are dependencies of this project, one is the closest free equivalent and the rest are references. None
+of them publishes what survives distribution.
 
 | Implementation | What it does | What it leaves to the caller |
 | --- | --- | --- |
 | `c2pa-rs` | Rust library, reference implementation of the format, full sign and verify API | No operator layer: no provisioning, no state contract, no page, no measurements |
 | `c2patool` | CLI over `c2pa-rs`: sign, verify, inspect | Key and certificate handling; survival data |
-| SignUnder | Free signing utility | Verification states, matrix |
-| ForensicMark | Watermarking research tool | Provenance manifest, states, matrix |
+| SignUnder | Apache-2.0, self-hostable: C2PA signing with cloud KMS, TrustMark watermark bound into the manifest, PDQ fingerprint, registry and public verify page | No tag or release, .NET 10 plus Rust and Python under Docker, no survival matrix, accessibility unstated |
+| ForensicMark | Commercial hosted API, watermark plus C2PA in one call, rate-limited free tier | Self-hosting, no per-call ceiling, published survival data |
 | Commercial SDKs | Managed signing, trust, conformance support | Cost: per-seat pricing |
 
 The gap is not the format. It is that none of these is operable by a fifteen-person publisher without
@@ -94,7 +96,7 @@ funded work is that layer, not the format: T3–T13, with the format itself take
 
 ## 5. Why now
 
-The grace period closed on 2 December 2026 and enforcement begins in 2027. Every month without a free
+The grace period closed on 2 December 2026 and enforcement begins in 2027. Every month without a usable free
 implementation is a month a small publisher cannot comply. The prototype is recent enough that the
 architecture is still open and cheap to correct, and mature enough that the work is hardening rather
 than invention.
