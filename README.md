@@ -1,5 +1,5 @@
 # open-provenance
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25727563.svg)](https://doi.org/10.5281/zenodo.25727563)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25727563-blue)](https://doi.org/10.5281/zenodo.25727563)
 
 A free C2PA signing and verification engine for small publishers.
 
