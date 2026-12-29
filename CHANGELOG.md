@@ -6,6 +6,30 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 Nothing yet.
 
+## [0.2.3] - 2026-12-29
+
+### Changed
+- Documentation repositioned against the existing free C2PA libraries (`c2pa-rs`, `c2patool`,
+  SignUnder, ForensicMark). The claim is now the operable layer around them and the publisher of
+  survival measurements, not the first free implementation.
+- `README.md` §Why rewritten; `v0.3.0` marked as the load-bearing release in the roadmap.
+- Landing page names the prior art.
+- DOI badge moved to the concept DOI, which survives versioning.
+
+### Added
+- `docs/funding/PROPOSAL.md`, the NLnet Restack application.
+- `docs/funding/CONCURRENCY.md`, the concurrent-funding declaration.
+
+## [0.2.2] - 2026-12-28
+
+### Added
+- Landing page at `public/index.html`.
+- Private security channel and disclosure window in `SECURITY.md`.
+- RFC 0001, the `sidecar_match` state.
+
+### Changed
+- Documentation licensed CC BY 4.0 in `docs/LICENSE`.
+
 ## [0.2.1] - 2026-12-28
 
 ### Added
