@@ -17,8 +17,8 @@ around it.
 
 This project builds that missing layer: an Apache-2.0 engine that signs assets with C2PA manifests,
 applies a soft-binding watermark, verifies integrity, publishes the measurements of what survives
-distribution, and serves all of it from a verification page held to WCAG 2.2 AA. €26,000 over four
-months.
+distribution, and serves all of it from a verification page held to WCAG 2.2 AA. The ask is €26,000
+over four months.
 
 ## 2. Problem
 
@@ -55,7 +55,7 @@ exists to make that study repeatable by someone else.
    `c2pa.actions` and `trainedAlgorithmicMedia`, a `sign(payload) -> signature` interface with a KMS
    adapter, deterministic job identity and an error taxonomy.
 2. **Watermark before signing, and the harness.** `c2pa.soft-binding` with an approved algorithm, the
-   forced ordering, and the 40-case matrix harness with its fixtures.
+   forced ordering, and the 400-case matrix harness with its fixtures.
 3. **Matrix execution and surfaces.** The study executed and published with its method; CLI and HTTP
    service over one core, so they cannot disagree.
 4. **Trust list, accessibility, release.** Trust resolution with cache and staleness; WCAG 2.2 AA
@@ -63,8 +63,9 @@ exists to make that study repeatable by someone else.
 
 ## 4. Why us
 
-The applicant is a backend engineer with N years in Java and Node services, and has shipped and
-maintained production systems for [tipo de cliente]. The prototype below was built in N weeks, alone.
+The applicant is a backend engineer with 20 years in Java and Node services, and has shipped and
+maintained production systems for telcos, banking, airlines and retail. The prototype below was built
+in two weeks, from an empty repository, alone.
 
 It exists and is public, not described. `v0.2.3` is tagged and signed, archived with DOI
 [10.5281/zenodo.25737470](https://doi.org/10.5281/zenodo.25737470), at
@@ -103,7 +104,7 @@ of them publishes what survives distribution.
 | `c2pa-rs` | Rust library, reference implementation of the format, full sign and verify API | No operator layer: no provisioning, no state contract, no page, no measurements |
 | `c2patool` | CLI over `c2pa-rs`: sign, verify, inspect | Key and certificate handling; survival data |
 | SignUnder | Apache-2.0, self-hostable: C2PA signing with cloud KMS, TrustMark watermark bound into the manifest, PDQ fingerprint, registry and public verify page | No tag or release, .NET 10 plus Rust and Python under Docker, no survival matrix, accessibility unstated |
-| ForensicMark | Commercial hosted API, watermark plus C2PA in one call, rate-limited free tier | Self-hosting, no per-call ceiling, published survival data |
+| ForensicMark | Commercial hosted API, watermark plus C2PA in one call, rate-limited free tier | Self-hosting, no per-call ceiling, survival data |
 | Commercial SDKs | Managed signing, trust, conformance support | Cost: per-seat pricing |
 
 The gap is not the format. It is that none of these is operable by a fifteen-person publisher without
@@ -129,11 +130,12 @@ The dimension is not only the person. The obligation implemented is European: Ar
 European Accessibility Act makes binding for the same publishers from a second direction. Validation
 targets European deployments: WordPress, Shopware and PrestaShop on the CMS side, European CDN edge
 runtimes on the delivery side. The failure modes measured are the ones European publishers hit.
-Documentation and the operator guide are published in English; the training material is bilingual.
+Documentation is published in English; the operator guide also in Spanish, for the Latin American
+newsrooms the applicant works with.
 
 **Why this belongs in an internet stack and not in a compliance niche.** Provenance is a trust layer of
 the open web, not a hosted product: the manifest travels inside the file, any conforming reader verifies
-it, and the specification comes out of a W3C community process rather than a vendor's roadmap. The
+it, and a W3C community group works on its web binding rather than a vendor owning the roadmap. The
 engine is built to be one such reader and to measure where the layer breaks under ordinary distribution.
 The deliverable is a library and a published measurement, not a service, and it works with any producer
 and any reader.
@@ -143,7 +145,7 @@ and any reader.
 | Month | Milestone | Verifiable deliverable |
 | --- | --- | --- |
 | 1 | Signing engine, manifest model, signer interface | `v0.3.0`: signing with `c2pa.actions`, KMS adapter, error taxonomy, tests, decision record of what is reused from `c2pa-rs` and `c2patool` |
-| 2 | Watermark before signing, soft binding, harness | `v0.3.1`: forced ordering, `c2pa.soft-binding`, 40-case harness, fixtures |
+| 2 | Watermark before signing, soft binding, harness | `v0.3.1`: forced ordering, `c2pa.soft-binding`, 400-case harness, fixtures |
 | 3 | Matrix execution, surfaces | Study published with method and version; CLI and HTTP service over one core |
 | 4 | Trust list, accessibility, release | `v0.4.0`: trust resolution with staleness, WCAG 2.2 AA remediation and statement, operator guide |
 
@@ -194,8 +196,8 @@ study is published open access with its raw fixtures.
 ## 10. Maintenance
 
 Five years from the final release of this grant. Releases follow the roadmap; security reports are
-answered within 72 hours and fixed within the disclosure window defined in `SECURITY.md`. If the maintainer becomes
-unavailable, the last release is archived with DOI and the governance file names the succession rule.
+answered within 72 hours and fixed within the disclosure window defined in `SECURITY.md`. If the
+maintainer becomes unavailable, the last release is archived with DOI and the governance file names the succession rule.
 Maintenance is funded by service work on the same code — accessibility audits and provenance audits
 sold to the publishers who adopt it — so the engine does not depend on a renewal of this grant.
 
