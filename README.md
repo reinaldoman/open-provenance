@@ -13,10 +13,11 @@ Article 50 of Regulation (EU) 2024/1689 has required machine-readable marking of
 since 2 August 2026. The grace period for systems already on the market ended on 2 December 2026.
 
 Free implementations exist: `c2pa-rs`, the `c2patool` binary, SignUnder and ForensicMark. The format
-is not the problem. The missing layer is the one between those libraries and a fifteen-person
-publisher: provisioning that survives a reinstall, key handling that does not need a PKI engineer, a
-fixed set of verification states, and a page a non-specialist can read. Nobody publishes what survives
-a resize, a re-encode or a platform upload, so nobody can plan around it.
+is not the problem. The closest of them, SignUnder, is a .NET, Rust and Python stack with no release;
+ForensicMark is hosted and rate-limited. The missing layer is the one between those libraries and a
+fifteen-person publisher: provisioning that survives a reinstall, key handling that does not need a PKI
+engineer, a fixed set of verification states, and a page a non-specialist can read. Nobody publishes
+what survives a resize, a re-encode or a platform upload, so nobody can plan around it.
 
 This project is that layer. It consumes `c2patool` and `@contentauth/c2pa-node` instead of
 reimplementing the format, and it publishes the survival measurements the libraries leave out.

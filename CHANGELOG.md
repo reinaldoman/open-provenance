@@ -4,7 +4,10 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+- Prior art narrowed and made accurate: SignUnder is self-hostable and does watermarking, fingerprinting
+  and registry; ForensicMark is a commercial hosted API with a rate-limited free tier. The remaining gap
+  is adoption, distribution and survival measurement, not the operations.
 
 ## [0.2.3] - 2026-12-29
 
