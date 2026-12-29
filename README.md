@@ -11,10 +11,17 @@ Verification returns one of four states: `valid` · `broken` · `no_credentials`
 
 Article 50 of Regulation (EU) 2024/1689 has required machine-readable marking of synthetic media
 since 2 August 2026. The grace period for systems already on the market ended on 2 December 2026.
-Implementation is currently locked behind commercial SDKs with per-seat pricing, which a
-fifteen-person publisher cannot afford.
 
-This project is the free alternative. Apache-2.0, no closed parts.
+Free implementations exist: `c2pa-rs`, the `c2patool` binary, SignUnder and ForensicMark. The format
+is not the problem. The missing layer is the one between those libraries and a fifteen-person
+publisher: provisioning that survives a reinstall, key handling that does not need a PKI engineer, a
+fixed set of verification states, and a page a non-specialist can read. Nobody publishes what survives
+a resize, a re-encode or a platform upload, so nobody can plan around it.
+
+This project is that layer. It consumes `c2patool` and `@contentauth/c2pa-node` instead of
+reimplementing the format, and it publishes the survival measurements the libraries leave out.
+Apache-2.0, no closed parts. Sustained by paid accessibility and provenance audits; the engine stays
+free.
 
 ## What works today
 
@@ -26,7 +33,8 @@ This project is the free alternative. Apache-2.0, no closed parts.
 
 ## What does not work yet
 
-- `c2pa.soft-binding` is not asserted. The watermark module and the survival matrix land in v0.3.0.
+- `c2pa.soft-binding` is not asserted. The watermark module and the survival matrix land in v0.3.0:
+  scoped, but frozen until the current funding round closes. This is the load-bearing release.
 - Trust resolution is not wired. Signers report `untrusted_signer` by omission, not by lookup.
 - Certificates are the test pair in `tests/fixtures/signer/`, trusted by no verifier.
 - Conformant signing is not claimed; the C2PA Conformance Program has not been applied for.
@@ -87,9 +95,10 @@ States are an API contract. Renaming one requires an RFC in `docs/rfc/`.
 ## Roadmap
 
 - v0.2.x — done: signing, external signer interface, pinned tooling.
-- v0.3.0 — watermark before signing, `c2pa.soft-binding`, survival matrix.
-- v0.4.0 — trust list with cache and staleness; `sidecar_match` via RFC 0001.
+- v0.3.0 — the load-bearing release: watermark before signing, `c2pa.soft-binding`, survival matrix.
+- v0.4.0 — CLI, HTTP service, trust list with cache and staleness.
 - v1.0.0 — WCAG 2.2 AA verification page, external security audit, three pilot integrations.
+- v1.1.0 — `sidecar_match` per RFC 0001.
 
 ## Security
 

@@ -1,0 +1,165 @@
+# Open provenance engine: free C2PA signing and verification for small publishers
+
+> License: CC BY 4.0 — see [../LICENSE](../LICENSE). Code is Apache-2.0.
+> Draft v1 · 2026-12-28 · Reinaldo Otalvaro, Colombia
+
+## 1. Summary
+
+Article 50 of Regulation (EU) 2024/1689 has required machine-readable marking of synthetic media
+since 2 August 2026, and the grace period for systems already on the market ended on 2 December 2026.
+Compliance is locked behind commercial SDKs priced per seat. A fifteen-person publisher cannot pay
+that.
+
+Free libraries exist — `c2pa-rs`, `c2patool`, SignUnder, ForensicMark — but none is operable by that
+publisher: provisioning, key handling, a fixed state contract and a readable page are left to the
+caller. None publishes what survives a resize, a re-encode or a platform upload, so nobody can plan
+around it.
+
+This project builds that missing layer: an Apache-2.0 engine that signs assets with C2PA manifests,
+applies a soft-binding watermark, verifies integrity, and publishes the measurements of what survives
+distribution. €40,000 over six months.
+
+## 2. Problem
+
+**The obligation is live and the affordable path is missing.** Article 50(2) requires providers of
+generative systems to mark outputs in a machine-readable way. Article 50(4) requires deployers to
+disclose clearly. The C2PA specification is the standard that satisfies the first. The
+implementations that come with support and trust services are commercial: per-seat pricing, per-asset
+fees, or an enterprise contract. A regional newsroom of fifteen people publishing a dozen synthetic
+images a week has no route in.
+
+**Free tooling covers the format and stops at the call site.** `c2pa-rs`, `c2patool` and SignUnder can
+write manifests; the ecosystem is not short of writers. What is missing is everything that makes the
+write path survive contact with production: provisioning that does not need a PKI engineer, an external
+signer that works with a cloud KMS, a soft binding that survives recompression, a fixed state contract,
+and measurements that tell a publisher which of their own transformations destroy a manifest. Without
+those, a free library only moves the work to whoever integrates it.
+
+**Metadata dies in the distribution chain, and nobody measures it.** CDN rewrite parameters, CMS image
+optimisers, format conversion, video transcoding, messaging apps and screenshots all strip manifests.
+The published guidance says "sign at the edge" without quantifying which pipelines survive. A publisher
+who adopts signing today has no way to know whether their own stack destroys it an hour later. The
+result is that small publishers either breach the obligation or stop publishing synthetic imagery.
+
+## 3. What will be built
+
+Six months, six deliverables, each independently verifiable:
+
+1. **Signing engine and manifest model.** Assertion builder over `@contentauth/c2pa-node` for
+   `c2pa.actions` and `trainedAlgorithmicMedia`, deterministic job identity, error taxonomy.
+2. **External signer interface.** `sign(payload) -> signature` with a KMS adapter, so the private key
+   never has to sit on disk.
+3. **Soft binding.** Watermark embedding that runs before signing, with the `c2pa.soft-binding`
+   assertion, plus an extraction path.
+4. **Survival matrix.** 20 images × 5 transformations × 4 formats, executed in CI, published with the
+   engine version and date. This is the artefact no competitor publishes.
+5. **Surfaces.** CLI and HTTP service over one core, so they cannot disagree; edge worker; operator
+   guide for non-developers.
+6. **Hardening.** WCAG 2.2 AA audit of the verification page, external security audit with remediation,
+   three pilot integrations, release 1.0.0.
+
+## 4. Why us
+
+The prototype exists and is public, not described. `v0.2.2` is tagged and signed, archived with DOI
+[10.5281/zenodo.25727564](https://doi.org/10.5281/zenodo.25727564), at
+<https://github.com/reinaldoman/open-provenance>.
+
+- Signing and verification of JPEG and PNG with test certificates, in two modes (local key and
+  callback signer ready for KMS).
+- Four verification states as a frozen contract: `valid`, `broken`, `no_credentials`, `unsupported`.
+- 10 unit and integration tests plus 2 end-to-end tests, green on CI for every push.
+- Pinned, checksum-verified toolchain so a fresh clone works with one command.
+- Policy, scope, terms, governance and security documents written before the code that needs them.
+
+What is **not** done, stated plainly: no soft binding, no trust-list resolution, no survival matrix, no
+production certificate, no conformance claim. Those are precisely what this grant funds.
+
+### Prior art and what is missing
+
+Free implementations already exist. None is a competitor to be replaced: three of the four are
+dependencies or references, and the engine consumes two of them directly.
+
+| Implementation | What it does | What it leaves to the caller |
+| --- | --- | --- |
+| `c2pa-rs` | Rust library, reference implementation of the format, full sign and verify API | No operator layer: no provisioning, no state contract, no page, no measurements |
+| `c2patool` | CLI over `c2pa-rs`: sign, verify, inspect | Key and certificate handling; survival data |
+| SignUnder | Free signing utility | Verification states, matrix |
+| ForensicMark | Watermarking research tool | Provenance manifest, states, matrix |
+| Commercial SDKs | Managed signing, trust, conformance support | Cost: per-seat pricing |
+
+The gap is not the format. It is that none of these is operable by a fifteen-person publisher without
+someone to build the layer around it, and that none of them publishes what survives distribution. The
+funded work is that layer, not the format: T3–T13, with the format itself taken from `c2pa-rs` and
+`c2patool`.
+
+## 5. Why now
+
+The grace period closed on 2 December 2026 and enforcement begins in 2027. Every month without a free
+implementation is a month a small publisher cannot comply. The prototype is recent enough that the
+architecture is still open and cheap to correct, and mature enough that the work is hardening rather
+than invention.
+
+## 6. European dimension
+
+Built directly against a European obligation, on a standard backed by Adobe, Google, Microsoft, the BBC
+and Reuters. Validation targets European stacks: WordPress, Shopware and PrestaShop on the CMS side,
+European CDN edge runtimes on the delivery side. The failure modes being measured are the ones European
+publishers actually hit. The verification page is also held to WCAG 2.2 AA, which the European
+Accessibility Act makes binding for the same publishers from a second direction. Documentation and the
+operator guide are published in English; the training material is bilingual.
+
+## 7. Work plan
+
+| Month | Milestone | Verifiable deliverable |
+| --- | --- | --- |
+| 1 | Signing engine, manifest model, external signer | `v0.3.0`: signing with `c2pa.actions`, KMS adapter, error taxonomy, tests, decision record of what is reused from `c2pa-rs` and `c2patool` |
+| 2 | Watermark and soft binding, matrix harness | `v0.3.1`: watermark before signing, `c2pa.soft-binding`, 40-case harness |
+| 3 | Surfaces, trust list, documentation | `v0.4.0`: CLI, HTTP service, edge worker, trust list with staleness |
+| 4 | Accessibility | WCAG 2.2 AA audit report, fixes merged, accessibility statement |
+| 5 | Security | External audit report, remediation merged, `SECURITY.md` updated |
+| 6 | Pilots and release | Three pilot reports, operator guide, `v1.0.0`, dissemination |
+
+Progress is reported to NLnet at each milestone. If a milestone slips, the next one moves; scope is
+never silently dropped.
+
+## 8. Budget
+
+€40,000 over six months, cost-recovery basis, 6,000 € per person-month.
+
+| Item | Effort | Amount |
+| --- | --- | --- |
+| Signing engine, manifest model, external signer | 3.0 pm | 18,000 € |
+| Watermark, soft binding, survival matrix | 1.0 pm | 6,000 € |
+| CLI, HTTP service, edge worker, trust list, documentation | 1.0 pm | 6,000 € |
+| WCAG 2.2 AA audit (external) | — | 2,200 € |
+| External security audit | — | 4,200 € |
+| Coordination, dissemination, translation | 0.4 pm | 2,400 € |
+| Infrastructure, test certificates, CI | — | 1,200 € |
+| **Total** | **5.4 pm** | **40,000 €** |
+
+Audit and infrastructure lines are invoiced at cost. If the grant is cut, the last milestone is cut
+first; quality of the rest is unchanged.
+
+## 9. Licences
+
+Code Apache-2.0, documentation CC BY 4.0. No closed layer: the private repository holds client
+configuration only and is not an architectural dependency. Everything the grant produces is published.
+
+## 10. Maintenance
+
+Five years from release 1.0.0. Releases follow the roadmap; security reports are answered within 72
+hours and fixed within the disclosure window defined in `SECURITY.md`. If the maintainer becomes
+unavailable, the last release is archived with DOI and the governance file names the succession rule.
+Maintenance is funded by service work on the same code — accessibility audits and provenance audits
+sold to the publishers who adopt it — so the engine does not depend on a renewal of this grant.
+
+## 11. Concurrent funding
+
+See [CONCURRENCY.md](CONCURRENCY.md). No application has been submitted elsewhere yet; scopes are
+disjoint and no deliverable is funded twice.
+
+## 12. Out of scope
+
+Video beyond format detection, screenshot survival, proprietary detector integration, legal advice,
+and applying for the C2PA Conformance Program on the applicant's behalf. Also out of scope:
+reimplementing the C2PA format, the `c2pa-rs` API or a COSE stack, which the project consumes instead.
