@@ -45,8 +45,8 @@ result is that small publishers either breach the obligation or stop publishing 
 
 Six months, six deliverables, each independently verifiable:
 
-1. **Signing engine and manifest model.** Assertion builder for `c2pa.actions` and
-   `trainedAlgorithmicMedia`, deterministic job identity, error taxonomy.
+1. **Signing engine and manifest model.** Assertion builder over `@contentauth/c2pa-node` for
+   `c2pa.actions` and `trainedAlgorithmicMedia`, deterministic job identity, error taxonomy.
 2. **External signer interface.** `sign(payload) -> signature` with a KMS adapter, so the private key
    never has to sit on disk.
 3. **Soft binding.** Watermark embedding that runs before signing, with the `c2pa.soft-binding`
