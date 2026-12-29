@@ -17,7 +17,7 @@ around it.
 
 This project builds that missing layer: an Apache-2.0 engine that signs assets with C2PA manifests,
 applies a soft-binding watermark, verifies integrity, and publishes the measurements of what survives
-distribution. €40,000 over six months.
+distribution. €26,000 over four months.
 
 ## 2. Problem
 
@@ -43,21 +43,22 @@ result is that small publishers either breach the obligation or stop publishing 
 
 ## 3. What will be built
 
-Six months, six deliverables, each independently verifiable. The stack is Node 22 end to end, the
-runtime the target newsrooms already deploy:
+Four months, four deliverables, each independently verifiable. The stack is Node 22 end to end, the
+runtime the target newsrooms already deploy.
+
+Deliverable 2 carries the research component: a controlled study of 20 images across 5 transformations
+and 4 formats, executed in CI, published with the engine version and the date. The rest of the work
+exists to make that study repeatable by someone else.
 
 1. **Signing engine and manifest model.** Assertion builder over `@contentauth/c2pa-node` for
-   `c2pa.actions` and `trainedAlgorithmicMedia`, deterministic job identity, error taxonomy.
-2. **External signer interface.** `sign(payload) -> signature` with a KMS adapter, so the private key
-   never has to sit on disk.
-3. **Soft binding.** Watermark embedding that runs before signing, with the `c2pa.soft-binding`
-   assertion, plus an extraction path.
-4. **Survival matrix.** 20 images × 5 transformations × 4 formats, executed in CI, published with the
-   engine version and date. This is the artefact no competitor publishes.
-5. **Surfaces.** CLI and HTTP service over one core, so they cannot disagree; edge worker; operator
-   guide for non-developers.
-6. **Hardening.** WCAG 2.2 AA audit of the verification page, external security audit with remediation,
-   three pilot integrations, release 1.0.0.
+   `c2pa.actions` and `trainedAlgorithmicMedia`, a `sign(payload) -> signature` interface with a KMS
+   adapter, deterministic job identity and an error taxonomy.
+2. **Watermark before signing, and the harness.** `c2pa.soft-binding` with an approved algorithm, the
+   forced ordering, and the 40-case matrix harness with its fixtures.
+3. **Matrix execution and surfaces.** The study run and published with its method; CLI and HTTP service
+   over one core, so they cannot disagree.
+4. **Trust list, accessibility, release.** Trust resolution with cache and staleness; WCAG 2.2 AA
+   remediation of the verification page; `v0.4.0`.
 
 ## 4. Why us
 
@@ -74,6 +75,18 @@ The prototype exists and is public, not described. `v0.2.2` is tagged and signed
 
 What is **not** done, stated plainly: no soft binding, no trust-list resolution, no survival matrix, no
 production certificate, no conformance claim. Those are precisely what this grant funds.
+
+### Why a second implementation
+
+SignUnder and this project are not duplicative. Two independent implementations of a standard is the
+normal condition of a healthy specification, and today the ecosystem has exactly one self-hostable
+stack, held by one organisation, in .NET 10, Rust and Python. A newsroom running Node cannot adopt it
+without adding three runtimes and a Docker orchestration it does not have, and with no tag and no
+release there is nothing to pin.
+
+Beyond the stack: SignUnder publishes no measurement of what survives distribution and states no
+accessibility position for its verify page. Those two gaps are what this grant funds, and the results
+serve SignUnder's users as much as anyone else's. A maintainer contact is opened before submission.
 
 ### Prior art and what is missing
 
@@ -103,44 +116,70 @@ than invention.
 
 ## 6. European dimension
 
-Built directly against a European obligation, on a standard backed by Adobe, Google, Microsoft, the BBC
-and Reuters. Validation targets European stacks: WordPress, Shopware and PrestaShop on the CMS side,
-European CDN edge runtimes on the delivery side. The failure modes being measured are the ones European
-publishers actually hit. The verification page is also held to WCAG 2.2 AA, which the European
-Accessibility Act makes binding for the same publishers from a second direction. Documentation and the
-operator guide are published in English; the training material is bilingual.
+**Eligibility first.** The applicant is a natural person resident in Colombia. Colombia appears on
+NLnet's own list of Horizon Europe-eligible countries, so the applicant receives 100% of the funds and
+the 60% condition is met outright.
+
+The dimension is not only the person. The obligation implemented is European: Article 50 of Regulation
+(EU) 2024/1689, live since 2 August 2026. The verification page is held to WCAG 2.2 AA, which the
+European Accessibility Act makes binding for the same publishers from a second direction. Validation
+targets European deployments: WordPress, Shopware and PrestaShop on the CMS side, European CDN edge
+runtimes on the delivery side. The failure modes measured are the ones European publishers hit.
+Documentation and the operator guide are published in English; the training material is bilingual.
+
+**Why this belongs in an internet stack and not in a compliance niche.** Provenance is a trust layer of
+the open web, not a hosted product: the manifest travels inside the file, any conforming reader verifies
+it, and the specification comes out of a W3C community process rather than a vendor's roadmap. The
+engine is built to be one such reader and to measure where the layer breaks under ordinary distribution.
+The deliverable is a library and a published measurement, not a service, and it works with any producer
+and any reader.
 
 ## 7. Work plan
 
 | Month | Milestone | Verifiable deliverable |
 | --- | --- | --- |
-| 1 | Signing engine, manifest model, external signer | `v0.3.0`: signing with `c2pa.actions`, KMS adapter, error taxonomy, tests, decision record of what is reused from `c2pa-rs` and `c2patool` |
-| 2 | Watermark and soft binding, matrix harness | `v0.3.1`: watermark before signing, `c2pa.soft-binding`, 40-case harness |
-| 3 | Surfaces, trust list, documentation | `v0.4.0`: CLI, HTTP service, edge worker, trust list with staleness |
-| 4 | Accessibility | WCAG 2.2 AA audit report, fixes merged, accessibility statement |
-| 5 | Security | External audit report, remediation merged, `SECURITY.md` updated |
-| 6 | Pilots and release | Three pilot reports, operator guide, `v1.0.0`, dissemination |
+| 1 | Signing engine, manifest model, signer interface | `v0.3.0`: signing with `c2pa.actions`, KMS adapter, error taxonomy, tests, decision record of what is reused from `c2pa-rs` and `c2patool` |
+| 2 | Watermark before signing, soft binding, harness | `v0.3.1`: forced ordering, `c2pa.soft-binding`, 40-case harness, fixtures |
+| 3 | Matrix execution, surfaces | Study published with method and version; CLI and HTTP service over one core |
+| 4 | Trust list, accessibility, release | `v0.4.0`: trust resolution with staleness, WCAG 2.2 AA remediation and statement, operator guide |
 
 Progress is reported to NLnet at each milestone. If a milestone slips, the next one moves; scope is
-never silently dropped.
+never silently dropped. Three pilot integrations are prepared in month 4 and run after the grant; they
+are not a deliverable of this proposal.
 
 ## 8. Budget
 
-€40,000 over six months, cost-recovery basis, 6,000 € per person-month.
+€26,000 over four months, cost-recovery basis, 6,000 € per person-month.
 
 | Item | Effort | Amount |
 | --- | --- | --- |
-| Signing engine, manifest model, external signer | 3.0 pm | 18,000 € |
-| Watermark, soft binding, survival matrix | 1.0 pm | 6,000 € |
-| CLI, HTTP service, edge worker, trust list, documentation | 1.0 pm | 6,000 € |
-| WCAG 2.2 AA audit (external) | — | 2,200 € |
-| External security audit | — | 4,200 € |
-| Coordination, dissemination, translation | 0.4 pm | 2,400 € |
-| Infrastructure, test certificates, CI | — | 1,200 € |
-| **Total** | **5.4 pm** | **40,000 €** |
+| Signing engine, manifest model, signer interface | 2.0 pm | 12,000 € |
+| Watermark, soft binding, matrix harness and execution | 1.0 pm | 6,000 € |
+| Surfaces, trust list, accessibility, release | 0.5 pm | 3,000 € |
+| Accessibility remediation and statement | — | 800 € |
+| External security audit and remediation | — | 3,200 € |
+| Infrastructure, test certificates, CI | — | 1,000 € |
+| **Total** | **3.5 pm** | **26,000 €** |
 
-Audit and infrastructure lines are invoiced at cost. If the grant is cut, the last milestone is cut
-first; quality of the rest is unchanged.
+Restack offers accessibility and security audits through its support services, so the accessibility line
+covers remediation and the public statement rather than the audit itself, and is deliberately small. The
+security line covers an independent audit plus the fixes.
+
+€6,000 per person-month is below European freelance rates for a senior engineer and roughly half what a
+European consultancy would invoice. The cost base is Colombian, which is why four months fits in
+€26,000.
+
+Grants are not paid up front, so the budget follows the milestones in §7. Each month releases its own
+work:
+
+| Milestone | Amount |
+| --- | --- |
+| 1 | 7,000 € |
+| 2 | 7,000 € |
+| 3 | 6,300 € |
+| 4 | 5,700 € |
+
+If the grant is cut, the last milestone is cut first; quality of the rest is unchanged.
 
 ## 9. Licences
 
@@ -149,7 +188,7 @@ configuration only and is not an architectural dependency. Everything the grant 
 
 ## 10. Maintenance
 
-Five years from release 1.0.0. Releases follow the roadmap; security reports are answered within 72
+Five years from the final release of this grant. Releases follow the roadmap; security reports are answered within 72
 hours and fixed within the disclosure window defined in `SECURITY.md`. If the maintainer becomes
 unavailable, the last release is archived with DOI and the governance file names the succession rule.
 Maintenance is funded by service work on the same code — accessibility audits and provenance audits
@@ -165,3 +204,4 @@ disjoint and no deliverable is funded twice.
 Video beyond format detection, screenshot survival, proprietary detector integration, legal advice,
 and applying for the C2PA Conformance Program on the applicant's behalf. Also out of scope:
 reimplementing the C2PA format, the `c2pa-rs` API or a COSE stack, which the project consumes instead.
+Pilot integrations and the 1.0.0 release fall outside this proposal.
