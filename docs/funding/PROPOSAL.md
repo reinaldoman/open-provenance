@@ -23,15 +23,17 @@ distribution. €40,000 over six months.
 
 **The obligation is live and the affordable path is missing.** Article 50(2) requires providers of
 generative systems to mark outputs in a machine-readable way. Article 50(4) requires deployers to
-disclose clearly. The C2PA specification is the standard that satisfies the first. The reference
-implementations are commercial: per-seat pricing, per-asset fees, or an enterprise contract. A regional
-newsroom of fifteen people publishing a dozen synthetic images a week has no route in.
+disclose clearly. The C2PA specification is the standard that satisfies the first. The
+implementations that come with support and trust services are commercial: per-seat pricing, per-asset
+fees, or an enterprise contract. A regional newsroom of fifteen people publishing a dozen synthetic
+images a week has no route in.
 
-**Existing free tooling stops at verification.** The C2PA ecosystem has open readers and a CLI. What is
-missing is the write path with everything that makes it usable in production: an external signer that
-works with a cloud KMS, a soft binding that survives recompression, and measurements that tell a
-publisher which transformations destroy a manifest. Without those three, a free reader only tells a
-small publisher what they already suspect.
+**Free tooling covers the format and stops at the call site.** `c2pa-rs`, `c2patool` and SignUnder can
+write manifests; the ecosystem is not short of writers. What is missing is everything that makes the
+write path survive contact with production: provisioning that does not need a PKI engineer, an external
+signer that works with a cloud KMS, a soft binding that survives recompression, a fixed state contract,
+and measurements that tell a publisher which of their own transformations destroy a manifest. Without
+those, a free library only moves the work to whoever integrates it.
 
 **Metadata dies in the distribution chain, and nobody measures it.** CDN rewrite parameters, CMS image
 optimisers, format conversion, video transcoding, messaging apps and screenshots all strip manifests.
@@ -159,4 +161,5 @@ disjoint and no deliverable is funded twice.
 ## 12. Out of scope
 
 Video beyond format detection, screenshot survival, proprietary detector integration, legal advice,
-and applying for the C2PA Conformance Program on the applicant's behalf.
+and applying for the C2PA Conformance Program on the applicant's behalf. Also out of scope:
+reimplementing the C2PA format, the `c2pa-rs` API or a COSE stack, which the project consumes instead.
