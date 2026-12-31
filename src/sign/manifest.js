@@ -1,4 +1,7 @@
-export function buildManifest({ title, signerId }) {
+export const TRAINED_ALGORITHMIC_MEDIA =
+  'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia';
+
+export function buildManifest({ title }) {
   return {
     claim_generator: 'open-provenance/0.1.0',
     title,
@@ -9,8 +12,7 @@ export function buildManifest({ title, signerId }) {
           actions: [
             {
               action: 'c2pa.created',
-              digitalSourceType:
-                'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
+              digitalSourceType: TRAINED_ALGORITHMIC_MEDIA
             }
           ]
         }

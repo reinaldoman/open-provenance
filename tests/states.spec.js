@@ -1,4 +1,3 @@
-// tests/states.spec.js
 // Each test pins one state. A rename here means an API break.
 import { test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';

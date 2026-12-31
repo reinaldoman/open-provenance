@@ -1,12 +1,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { basename, extname } from 'node:path';
+import { basename } from 'node:path';
+import { extensionOf, requireFileArg } from './args.js';
 import { signBuffer } from '../sign/sign.js';
 
-const file = process.argv[2];
-if (!file) { console.error('usage: npm run sign <file>'); process.exit(1); }
+const file = requireFileArg(process.argv, 'usage: npm run sign <file>');
 
-const ext = extname(file).slice(1).toLowerCase();
-const { jobId, sha256, buffer } = await signBuffer(readFileSync(file), ext, { title: basename(file) });
+const { jobId, sha256, buffer } = await signBuffer(readFileSync(file), extensionOf(file), {
+  title: basename(file)
+});
 
 const out = `signed-${basename(file)}`;
 writeFileSync(out, buffer);

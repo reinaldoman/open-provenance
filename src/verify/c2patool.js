@@ -1,17 +1,14 @@
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { resolveC2patool, C2PATOOL_VERSION } from '../c2patool.js';
+import { resolveC2patool, run, C2PATOOL_VERSION } from '../c2patool.js';
 
-const exec = promisify(execFile);
 const BIN = resolveC2patool();
-let checked = null;
+let toolVersion = null;
 
 // Fail fast and once: a missing or wrong build must not look like "no manifest".
 export async function ensureTool() {
-  if (checked) return checked;
+  if (toolVersion) return toolVersion;
   let stdout;
   try {
-    ({ stdout } = await exec(BIN, ['--version']));
+    stdout = await run(['--version']);
   } catch {
     throw new Error(`c2patool not runnable at ${BIN} — run \`node scripts/ensure-c2patool.mjs\``);
   }
@@ -21,15 +18,14 @@ export async function ensureTool() {
   if (!process.env.C2PATOOL_PATH && !v.includes(C2PATOOL_VERSION)) {
     throw new Error(`pinned c2patool ${C2PATOOL_VERSION}, got ${v} — rm -rf node_modules/.cache/c2patool`);
   }
-  checked = v;
-  return checked;
+  toolVersion = v;
+  return toolVersion;
 }
 
 export async function readManifest(file) {
   await ensureTool();
   try {
-    const { stdout } = await exec(BIN, [file]);
-    return { ok: true, out: stdout };
+    return { ok: true, out: await run([file]) };
   } catch (e) {
     return { ok: false, out: String(e.stdout ?? '') };
   }
